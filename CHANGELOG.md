@@ -4,6 +4,7 @@
 * Security incident: on 08/12/2026 between 22:16 and 23:44 UTC, 35.17 USDC were drained from the pot wallet to `0x467da810050d0e426875d350c6ae10e4508f4ed1` in 5 transfers. Cause: the `emergency-transfer` Edge Function only checked its secret when `COMMUNITY_POT_SECRET` was set, and that secret was never defined in Supabase (the project uses `COMMUNITY_POT_PAYOUT_SECRET`), so anyone with the public anon key and a payout id (readable by anyone through the `community_pot_payout_conditions` policy) could send any amount to any address. Confirmed by the 5 rows the function wrote to `community_pot_transactions`. The payout private key was not exposed.
 * Weekly payouts paused: the `scheduled-distribution` pg_cron job (job 1, every 30 minutes) is now inactive. Re-enable with `select cron.alter_job(job_id := 1, active := true);` once the function is removed or fixed.
 * Deleted the `emergency-transfer` Edge Function from Supabase; its URL now answers 404. Emergency transfers stay possible from the PC with `scripts/emergency-transfer.ts`. Its source is removed from `supabase/functions/` too, so a later deploy of all functions cannot bring it back.
+* The project is paused: the pending round (10 of 10 participants, 10 USDC) is moved from 13/12/2026 to 13/12/2036 at 15:30 UTC, keeping its participants, and a site-wide notice (`PausedNotice`, in the root layout) says that payouts are on hold.
 
 ### 28/02/2026
 * Renamed "Hide everything" button to "Only visuals"; the USDC sphere now remains visible in this mode
