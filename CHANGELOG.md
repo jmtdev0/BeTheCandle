@@ -1,5 +1,10 @@
 # Changelog
 
+### 12/12/2026
+* Security incident: on 08/12/2026 between 22:16 and 23:44 UTC, 35.17 USDC were drained from the pot wallet to `0x467da810050d0e426875d350c6ae10e4508f4ed1` in 5 transfers. Cause: the `emergency-transfer` Edge Function only checked its secret when `COMMUNITY_POT_SECRET` was set, and that secret was never defined in Supabase (the project uses `COMMUNITY_POT_PAYOUT_SECRET`), so anyone with the public anon key and a payout id (readable by anyone through the `community_pot_payout_conditions` policy) could send any amount to any address. Confirmed by the 5 rows the function wrote to `community_pot_transactions`. The payout private key was not exposed.
+* Weekly payouts paused: the `scheduled-distribution` pg_cron job (job 1, every 30 minutes) is now inactive. Re-enable with `select cron.alter_job(job_id := 1, active := true);` once the function is removed or fixed.
+* Deleted the `emergency-transfer` Edge Function from Supabase; its URL now answers 404. Emergency transfers stay possible from the PC with `scripts/emergency-transfer.ts`. Its source is removed from `supabase/functions/` too, so a later deploy of all functions cannot bring it back.
+
 ### 28/02/2026
 * Renamed "Hide everything" button to "Only visuals"; the USDC sphere now remains visible in this mode
 * Added `?video-gallery=<slug>` deep-link support: visiting `/?video-gallery=teardrops` auto-selects the matching Video Gallery track and enables Only Visuals mode — added `slug` column to `gallery_tracks` (migration `20260228_gallery_add_slug.sql`), exposed via `/api/music`, wired through `MusicTrackContext` (`requestedTrackSlug`) and consumed in `MusicPlayer`
