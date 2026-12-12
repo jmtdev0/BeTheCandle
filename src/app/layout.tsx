@@ -6,6 +6,7 @@ import AnimatedFavicon from "@/components/common/AnimatedFavicon";
 import UserIdentityBootstrap from "@/components/common/UserIdentityBootstrap";
 import CookieBanner from "@/components/common/CookieBanner";
 import ConsoleImmersiveTools from "@/components/common/ConsoleImmersiveTools";
+import PausedNotice from "@/components/common/PausedNotice";
 import { SupabaseAuthProvider } from "@/components/common/AuthProvider";
 import { PageTransitionProvider } from "@/contexts/PageTransitionContext";
 import { CookieConsentProvider } from "@/contexts/CookieConsentContext";
@@ -33,6 +34,7 @@ export default function RootLayout({
               <PageTransitionProvider>
                 <Sidebar />
                 <GlobalMusicPlayer />
+                <PausedNotice />
                 {children}
               </PageTransitionProvider>
             </MusicTrackProvider>

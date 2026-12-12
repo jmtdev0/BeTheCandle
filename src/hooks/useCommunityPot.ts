@@ -71,6 +71,10 @@ function readMetaCookie(): CommunityPotMetaCookiePayload | null {
   }
 }
 
+// Browsers run a setTimeout at once when its delay is longer than 2^31 - 1 ms
+// (about 24.8 days), so a far-off payout must not be scheduled with one.
+const MAX_TIMEOUT_MS = 2_147_483_647;
+
 function formatCountdown(seconds: number) {
   const clamped = Math.max(0, seconds);
   const days = Math.floor(clamped / 86400);
@@ -238,6 +242,10 @@ export function useCommunityPot() {
     // If windowStart is in the future, schedule a timeout to start it exactly then
     if (now < windowStart) {
       const delay = Math.max(0, windowStart - now);
+      if (delay > MAX_TIMEOUT_MS) {
+        // Too far ahead for a timer; a later status load schedules it.
+        return;
+      }
       const timer = window.setTimeout(() => {
         startDistributionWindow(state.week);
       }, delay);
@@ -263,7 +271,7 @@ export function useCommunityPot() {
       return;
     }
     const now = Date.now();
-    const delay = Math.max(0, distributionResumeAt - now);
+    const delay = Math.min(Math.max(0, distributionResumeAt - now), MAX_TIMEOUT_MS);
     const timeout = window.setTimeout(() => {
       setDistributionWindowActive(false);
       setDistributionResumeAt(null);
