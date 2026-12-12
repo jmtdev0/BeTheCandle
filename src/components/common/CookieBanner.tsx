@@ -84,6 +84,7 @@ export default function CookieBanner() {
                         <li><code className="bg-black/30 px-1 rounded">music_volume</code> — Music volume level</li>
                         <li><code className="bg-black/30 px-1 rounded">music_muted</code> — Player mute state</li>
                         <li><code className="bg-black/30 px-1 rounded">satelliteColor</code> — Your preferred accent color</li>
+                        <li><code className="bg-black/30 px-1 rounded">paused_notice_dismissed</code> — Keeps the &quot;project paused&quot; notice closed</li>
                       </ul>
                     </div>
 
