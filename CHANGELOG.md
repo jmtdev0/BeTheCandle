@@ -5,6 +5,7 @@
 * Weekly payouts paused: the `scheduled-distribution` pg_cron job (job 1, every 30 minutes) is now inactive. Re-enable with `select cron.alter_job(job_id := 1, active := true);` once the function is removed or fixed.
 * Deleted the `emergency-transfer` Edge Function from Supabase; its URL now answers 404. Emergency transfers stay possible from the PC with `scripts/emergency-transfer.ts`. Its source is removed from `supabase/functions/` too, so a later deploy of all functions cannot bring it back.
 * The project is paused: the pending round (10 of 10 participants, 10 USDC) is moved from 13/12/2026 to 13/12/2036 at 15:30 UTC, keeping its participants, and a site-wide notice (`PausedNotice`, in the root layout) says that payouts are on hold.
+* Fixed the "Distribution in progress" overlay showing at once for a far-off payout: `useCommunityPot` scheduled it with a `setTimeout` whose delay passed the browser limit of 2^31 - 1 ms (about 24.8 days), which makes the timer fire immediately. It now skips scheduling past that limit and caps the resume timer.
 
 ### 28/02/2026
 * Renamed "Hide everything" button to "Only visuals"; the USDC sphere now remains visible in this mode
